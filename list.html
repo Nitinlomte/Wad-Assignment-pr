@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Users</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Registered Users</h1>
+    <ul id="userList"></ul>
+    <br>
+    <a href="index.html">Back to Registration</a>
+    <script>
+        // Load users from localStorage and display
+        const users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+        const userList = document.getElementById('userList');
+        
+        users.forEach(user => {
+            const li = document.createElement('li');
+            li.textContent = `Name: ${user.name}, Email: ${user.email}`;
+            userList.appendChild(li);
+        });
+    </script>
+</body>
+</html>
